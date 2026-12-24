@@ -1,4 +1,4 @@
-# TG Outreach — схема меню
+# TelaFinder — схема меню
 
 ```mermaid
 flowchart TD
