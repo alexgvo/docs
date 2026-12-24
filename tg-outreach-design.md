@@ -7,6 +7,7 @@ flowchart TD
     direction LR
     Search["Искать"]
     Sources["Источники"]
+    Settings["Настройки"]
   end
   subgraph SearchMenu["Экран поиска"]
     direction TB
@@ -21,9 +22,13 @@ flowchart TD
     SaveSources["Сохранить"]
     SourceList --> SaveSources
   end
+  subgraph SettingsMenu["Настройки"]
+    FilterMode["Обработка фильтров<br/>◉ Простой текст / ◉ AI"]
+  end
   Start --> Main
   Search --> FilterForm
   Sources --> SourceList
+  Settings --> FilterMode
   classDef trigger fill:#e1f4e7,stroke:#27824b,color:#173e25
   class Channels,Accounts trigger
 ```
