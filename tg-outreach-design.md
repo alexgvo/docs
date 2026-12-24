@@ -16,8 +16,14 @@ flowchart TD
     FilterForm --> Channels
     FilterForm --> Accounts
   end
+  subgraph SourceMenu["Редактирование источников"]
+    SourceList["Список ссылок<br/>Одна ссылка на строку<br/>Можно вставить много ссылок"]
+    SaveSources["Сохранить"]
+    SourceList --> SaveSources
+  end
   Start --> Main
   Search --> FilterForm
+  Sources --> SourceList
   classDef trigger fill:#e1f4e7,stroke:#27824b,color:#173e25
   class Channels,Accounts trigger
 ```
