@@ -4,7 +4,9 @@
 flowchart TD
   Start(["Старт"])
   subgraph Main["Главное меню"]
+    direction LR
     Search["Искать"]
+    Sources["Источники"]
   end
   subgraph SearchMenu["Экран поиска"]
     direction TB
