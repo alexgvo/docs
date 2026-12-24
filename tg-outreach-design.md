@@ -4,20 +4,18 @@
 flowchart TD
   Start(["Старт"])
   subgraph Main["Главное меню"]
-    direction LR
     Search["Искать"]
-    Filters["Фильтры"]
   end
-  subgraph SearchMenu["Поиск"]
-    direction LR
+  subgraph SearchMenu["Экран поиска"]
+    direction TB
+    FilterForm["Фильтры<br/>Ключевые слова<br/>Другие поля — уточним"]
     Channels["Искать каналы<br/>⚡ Запуск поиска каналов"]
     Accounts["Искать аккаунты<br/>⚡ Запуск поиска аккаунтов"]
+    FilterForm --> Channels
+    FilterForm --> Accounts
   end
-  FilterForm["Форма фильтров<br/>Ключевые слова<br/>Другие фильтры — уточним"]
   Start --> Main
-  Search --> Channels
-  Search --> Accounts
-  Filters --> FilterForm
+  Search --> FilterForm
   classDef trigger fill:#e1f4e7,stroke:#27824b,color:#173e25
   class Channels,Accounts trigger
 ```
