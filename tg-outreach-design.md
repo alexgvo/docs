@@ -23,12 +23,17 @@ flowchart TD
     SourceList --> SaveSources
   end
   subgraph SettingsMenu["Настройки"]
+    direction TB
     FilterMode["Обработка фильтров<br/>◉ Простой текст / ◉ AI"]
+    Gemini["Подключить Gemini"]
+    GeminiKey["Ввести API-ключ в защищённой форме"]
+    Gemini --> GeminiKey
   end
   Start --> Main
   Search --> FilterForm
   Sources --> SourceList
   Settings --> FilterMode
+  Settings --> Gemini
   classDef trigger fill:#e1f4e7,stroke:#27824b,color:#173e25
   class Channels,Accounts trigger
 ```
