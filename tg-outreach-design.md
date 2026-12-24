@@ -17,6 +17,7 @@ flowchart TD
     FilterForm --> Channels
     FilterForm --> Accounts
   end
+  Results["Результаты поиска<br/>Найденное название или аккаунт<br/>Источник и ссылка"]
   subgraph SourceMenu["Редактирование источников"]
     SourceList["Список ссылок<br/>Одна ссылка на строку<br/>Можно вставить много ссылок"]
     SaveSources["Сохранить"]
@@ -25,15 +26,15 @@ flowchart TD
   subgraph SettingsMenu["Настройки"]
     direction TB
     FilterMode["Обработка фильтров<br/>◉ Простой текст / ◉ AI"]
-    Gemini["Подключить Gemini"]
-    GeminiKey["Ввести API-ключ в защищённой форме"]
-    Gemini --> GeminiKey
+    GeminiKey["Gemini API-ключ<br/>Защищённое поле"]
+    GeminiModel["Модель Gemini"]
   end
   Start --> Main
   Search --> FilterForm
+  Channels --> Results
+  Accounts --> Results
   Sources --> SourceList
-  Settings --> FilterMode
-  Settings --> Gemini
+  Settings --> SettingsMenu
   classDef trigger fill:#e1f4e7,stroke:#27824b,color:#173e25
   class Channels,Accounts trigger
 ```
